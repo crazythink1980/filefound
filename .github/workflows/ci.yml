@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: 安装构建依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev \
+            libgl1-mesa-dev libegl1-mesa-dev
+      - name: 格式检查
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: 测试
+        run: cargo test
+      - name: 构建 release
+        run: cargo build --release
+      - name: 上传 release 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: filefound-linux-x86_64
+          path: target/release/filefound
+          if-no-files-found: error

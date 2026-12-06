@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=FileFound
+GenericName=本地文件搜索
+Comment=轻量本地文件搜索（随用随关）
+Exec="@EXEC@"
+Icon=filefound
+Terminal=false
+Categories=Utility;FileTools;
+Keywords=search;file;find;文件;搜索;
+StartupNotify=false
+StartupWMClass=filefound

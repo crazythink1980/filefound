@@ -1,0 +1,14 @@
+# 构建产物
+/target
+/.cargo-home
+/.target-check
+/dist
+
+# 打包/临时
+*.zip
+*.tmp
+
+# 编辑器
+.idea/
+.vscode/
+*.swp

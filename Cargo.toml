@@ -1,0 +1,31 @@
+[package]
+name = "filefound"
+version = "0.1.0"
+edition = "2021"
+description = "FileFound —— 轻量本地文件搜索（Wayland/X11）"
+readme = "README.md"
+license = "MIT"
+keywords = ["search", "find", "file", "launcher", "wayland"]
+categories = ["command-line-utilities", "gui"]
+
+[dependencies]
+eframe = { version = "0.37", default-features = false, features = [
+    "glow",
+    "default_fonts",
+    "x11",
+    "wayland",
+] }
+jwalk = "0.8"
+rayon = "1"
+memchr = "2"
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[profile.release]
+opt-level = 3        # 性能优先（不过度压体积）
+lto = true           # fat LTO：跨 crate 内联，性能与体积双收益
+codegen-units = 1    # 最大化优化
+panic = "abort"      # 无运行时损失，顺带减小体积
+strip = true         # 去符号，纯体积收益、不影响性能
+incremental = false
